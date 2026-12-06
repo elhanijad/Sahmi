@@ -8,6 +8,8 @@ CIH Bank University Hackathon Tour 2026 · Theme: Seamless Banking · Track: Fin
 
 **https://elhanijad.github.io/Sahmi/** · works on phone and laptop, no install, no account.
 
+**Sahmi Budget (companion demo):** [https://claude.ai/artifact/YBVGoF7RGUAPueYiv5V7gZ](https://claude.ai/artifact/YBVGoF7RGUAPueYiv5V7gZ) · a budgeting screen that shows what is safe to spend and fills an invest pocket. Best opened in a browser; on a phone with the Claude app, long-press the link and choose "Open in browser".
+
 The whole app is one HTML file (`index.html`) with no framework and no external library. It can also be downloaded and opened in any browser.
 
 ## Languages
