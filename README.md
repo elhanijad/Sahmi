@@ -20,7 +20,7 @@ Sahmi is available in **three languages**, switchable at any time in the app:
 | English | Latin |
 | French | Latin |
 
-The whole interface is translated, and the AI coach replies in the language the user chose.
+The interface is translated into all three. The AI coach replies in the language the user chose; its built-in offline answers (used outside the live demo) are in English for now.
 
 ## What it does
 
