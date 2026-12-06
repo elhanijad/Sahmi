@@ -4,10 +4,23 @@
 
 CIH Bank University Hackathon Tour 2026 · Theme: Seamless Banking · Track: Financial Inclusion for Youth & Students
 
-## Try it
+## ▶ [Try the live demo](https://elhanijad.github.io/Sahmi/)
 
-- **Live demo:** open `index.html` in any browser, or visit the GitHub Pages link of this repository.
-- No install, no account, no build step: the whole app is one HTML file with no framework and no external library.
+**https://elhanijad.github.io/Sahmi/** · works on phone and laptop, no install, no account.
+
+The whole app is one HTML file (`index.html`) with no framework and no external library. It can also be downloaded and opened in any browser.
+
+## Languages
+
+Sahmi is available in **three languages**, switchable at any time in the app:
+
+| Language | Script |
+| --- | --- |
+| Darija (Moroccan Arabic) | Arabic script, right to left |
+| English | Latin |
+| French | Latin |
+
+The whole interface is translated, and the AI coach replies in the language the user chose.
 
 ## What it does
 
