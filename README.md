@@ -1,6 +1,6 @@
 # Sahmi
 
-**Practice trading with an AI coach, for 18 to 25 year olds, inside CIH Mobile.**
+**Practice trading with an AI coach, for 18 to 25 year olds, opened from CIH Mobile.**
 
 CIH Bank University Hackathon Tour 2026 · Theme: Seamless Banking · Track: Financial Inclusion for Youth & Students
 
@@ -31,7 +31,7 @@ The interface is translated into all three. The AI coach replies in the language
 
 ## Integration with CIH
 
-All CIH calls go through one adapter. In the demo the adapter answers from a mock; with sandbox credentials it calls the CIH Wallet API, with no change to the app.
+The user opens Sahmi from a button in CIH Mobile, which redirects to the Sahmi web app with a single sign-on token, so there is no second login. All CIH calls go through one adapter. In the demo the adapter answers from a mock; with sandbox credentials it calls the CIH Wallet API, with no change to the app.
 
 | Status | What |
 | --- | --- |

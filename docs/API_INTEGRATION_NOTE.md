@@ -4,7 +4,7 @@ December 6, 2026 · Team Sahmi
 
 ## Summary
 
-Sahmi is a practice-trading app with an AI coach for 18 to 25 year olds, built as an extension of CIH Mobile. Learning needs no bank call, so every CIH call sits in one step, **go real**, where a user who has built five trading habits on play money opens an account and invests a first small amount.
+Sahmi is a practice-trading app with an AI coach for 18 to 25 year olds, opened from CIH Mobile by a redirect. Learning needs no bank call, so every CIH call sits in one step, **go real**, where a user who has built five trading habits on play money opens an account and invests a first small amount.
 
 All CIH calls go through one Sahmi adapter. In this prototype the adapter answers from a mock; with sandbox credentials it calls the CIH Wallet API, with no change to the app.
 
@@ -20,7 +20,7 @@ CIH call names and paths in this note come from the organisers' CIH Wallet API d
 
 ![Sahmi integration architecture](architecture.png)
 
-Only the go-real screen reaches the bank, and only through the adapter. Switching the adapter from mock to sandbox changes nothing in the app.
+The user enters Sahmi from a button in CIH Mobile, already logged in. Inside Sahmi, only the go-real screen reaches the bank, and only through the adapter. Switching the adapter from mock to sandbox changes nothing in the app.
 
 ## Environments, authentication and headers
 
@@ -31,6 +31,8 @@ In the demo the adapter is a module inside the app. In the target design the pho
 | Demo (today) | `CIH_MODE=mock` | none | Mock responses, fictional market |
 | Sandbox | `CIH_MODE=sandbox` | `{CIH_SANDBOX_BASE_URL}`, from CIH | CIH test clients and test money |
 | Production | `CIH_MODE=live` | `{CIH_PROD_BASE_URL}`, after CIH approval | Real clients, capped first amounts |
+
+**Entry from CIH Mobile.** The user taps the Sahmi button in CIH Mobile, which redirects to the Sahmi web app with a short-lived signed token (OpenID Connect single sign-on with CIH as the identity provider, *assumed* until CIH confirms its SSO method). The Sahmi backend checks the token's signature and expiry, then opens its own session, so the user never logs in twice. A Back button returns to CIH Mobile. In the demo this step is skipped: the link opens Sahmi directly with a demo user.
 
 **Authentication.** OAuth2 client credentials. The backend posts its `client_id` and `client_secret` to the CIH token endpoint and receives a short-lived bearer token. The token is cached in memory and renewed 5 minutes before it expires; on a `401` the backend renews once and replays the call once. Secrets live in the server's environment variables, never in the app, the repository or the logs.
 
@@ -155,7 +157,7 @@ HTTP codes and adapter codes are ours. The adapter maps CIH's own error codes on
 
 These are design rules; in the demo only the mock's behaviour is implemented.
 
-- **No secrets on the phone.** CIH credentials and tokens stay on the backend. The app holds only its own Sahmi session, inside CIH Mobile's login.
+- **No secrets on the phone.** CIH credentials and tokens stay on the backend. The app holds only its own Sahmi session, opened from the CIH Mobile SSO token, and never sees the user's CIH password.
 - **Transport.** HTTPS with TLS 1.2 or higher on every hop; certificate pinning in the mobile app.
 - **Strong confirmation.** Account activation and every money call need the CIH one-time code or the CIH Mobile PIN.
 - **First-amount cap.** Real cash-in is limited to 100, 200 or 500 MAD in the first month, below the wallet's own ceiling.
